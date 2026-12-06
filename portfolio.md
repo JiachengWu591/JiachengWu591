@@ -336,9 +336,23 @@ I build with AI coding agents, mainly Claude Code. A project goes through four s
    Decision records with their reasons:
    - https://github.com/JiachengWu591/loosethread/blob/main/docs/DECISIONS.md
    - https://github.com/JiachengWu591/anchor/blob/main/docs/p1b-decisions.md
-4. **Acceptance: each phase ends with a check, which I run together with the AI.** Example:
-   anchor's per-phase test report,
-   https://github.com/JiachengWu591/anchor/blob/main/docs/test-report.md
+4. **Acceptance: each phase ends with a check. The AI helps; these parts I do myself:**
+   - anchor: at the end of each phase, I test the new features on a real machine. The per-phase
+     test report records what was tested, what was seen on the machine, and what was not tested:
+     https://github.com/JiachengWu591/anchor/blob/main/docs/test-report.md
+   - boundkeep: I compare each milestone's test-result report and sign it off only when it
+     passes, and I do the manual acceptance runs, which are recorded at the end of each checklist.
+     - Milestone reports: https://github.com/JiachengWu591/boundkeep/tree/main/docs/reports
+     - Manual acceptance, for example M1:
+       https://github.com/JiachengWu591/boundkeep/blob/main/docs/manual-acceptance-m1.md
+   - loosethread: every game mode gets a hands-on playtest by a real person. These are informal
+     playtests, not a player study; the README lists "no study of real players" as a limit. The
+     first playtest and what it changed are logged as D-020 in
+     https://github.com/JiachengWu591/loosethread/blob/main/docs/ROADMAP.md
+   - Research and learning projects end with a data-analysis report. Public examples:
+     - https://github.com/JiachengWu591/zh-ipi-bench/blob/main/paper/REPORT.md
+     - https://github.com/JiachengWu591/rag-blast-radius/blob/main/comparison_report.md
+     - https://github.com/JiachengWu591/loosethread/blob/main/docs/REPORT.md
 
 Negative results and corrections stay in the READMEs rather than being removed:
 

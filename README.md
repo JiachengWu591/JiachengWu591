@@ -55,8 +55,19 @@ I build with AI coding agents. A project goes like this:
    and so are the decision records (loosethread's
    [`docs/DECISIONS.md`](https://github.com/JiachengWu591/loosethread/blob/main/docs/DECISIONS.md),
    anchor's [`docs/p1b-decisions.md`](https://github.com/JiachengWu591/anchor/blob/main/docs/p1b-decisions.md)).
-4. Each phase ends with an acceptance check, which I also run together with the AI. Example:
-   anchor's [per-phase test report](https://github.com/JiachengWu591/anchor/blob/main/docs/test-report.md).
+4. Each phase ends with an acceptance check. The AI helps, and these parts I do myself:
+   - anchor: at the end of each phase, I test the new features on a real machine
+     ([test report](https://github.com/JiachengWu591/anchor/blob/main/docs/test-report.md)).
+   - boundkeep: I compare each milestone's test-result report and sign it off only when it passes,
+     and I do the manual acceptance runs
+     ([milestone reports](https://github.com/JiachengWu591/boundkeep/tree/main/docs/reports),
+     for example [M1 manual acceptance](https://github.com/JiachengWu591/boundkeep/blob/main/docs/manual-acceptance-m1.md)).
+   - loosethread: every game mode gets a hands-on playtest by a real person. These are informal
+     playtests, not a player study; the first one is logged in
+     [`ROADMAP.md`](https://github.com/JiachengWu591/loosethread/blob/main/docs/ROADMAP.md) (D-020).
+   - Research and learning projects end with a data-analysis report, for example
+     [zh-ipi-bench](https://github.com/JiachengWu591/zh-ipi-bench/blob/main/paper/REPORT.md) and
+     [rag-blast-radius](https://github.com/JiachengWu591/rag-blast-radius/blob/main/comparison_report.md).
 
 Several READMEs record results that went against me and mistakes I later corrected. Those
 sections are a good place to start reading.
@@ -65,5 +76,5 @@ sections are a good place to start reading.
 
 **中文简介**：宁波诺丁汉大学 CSAI 本科大四，在找 AI 应用方向的实习。做 LLM 应用（agent、RAG、LLM 驱动的游戏），
 主线是 agent 的安全边界：先复现攻击，再测量各层防御在哪里真正有效。每个项目的数字都能用一条命令复现，局限也都写在 README 里。
-工作方式：目标和内容我来定，方向确认后写成项目书；框架我先构思，再和 AI 一起微调；语言和算法我来定，AI 协助编写；每个阶段和 AI 一起验收。
+工作方式：目标和内容我来定，方向确认后写成项目书；框架我先构思，再和 AI 一起微调；语言和算法我来定，AI 协助编写；每个阶段和 AI 一起验收，其中真机功能测试、测试报告对比、真人试玩和数据分析报告由我亲自把关。
 完整索引见 [portfolio.md](portfolio.md)。联系：jiachengwu591@gmail.com
