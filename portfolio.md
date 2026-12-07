@@ -2,7 +2,7 @@
 
 A factual index of my public work. Every claim links to the file that supports it. Each project
 lists its status and the limits that its own documentation states. Commit counts and dates are
-from the GitHub API on 2026-12-06.
+from the GitHub API on 2026-12-06; boundkeep's were updated on 2026-12-07.
 
 - **Who:** final-year undergraduate, CSAI, University of Nottingham Ningbo China.
   GitHub: [JiachengWu591](https://github.com/JiachengWu591).
@@ -145,29 +145,49 @@ Generation uses one model, DeepSeek.
 - Read first:
   - https://raw.githubusercontent.com/JiachengWu591/boundkeep/main/README.md
   - Platform record (Chinese): https://raw.githubusercontent.com/JiachengWu591/boundkeep/main/docs/platforms.md
-- Status: **WIP**, milestone M1. No release.
-- Activity: 234 commits, 2026-10-05 → 2026-12-05. Python.
+- Status: **WIP, not released.** Milestone reports M0 through M4 are in `docs/reports/`.
+- Activity: 245 commits, 2026-10-05 → 2026-12-07. Python.
 
 **What it is.** Each tool call goes through a Claude Code hook to a resident daemon.
 
-1. The daemon normalizes the call: a conservative Bash parser, and path and host canonicalization.
+1. The daemon normalizes the call: a conservative Bash parser, a PowerShell parser (M1b), and
+   path and host canonicalization.
 2. It evaluates the call against a YAML policy (`policies/default.yaml`).
 3. Session taint tracking tightens decisions after the agent reads untrusted content.
-4. An optional LLM auditor is planned for gray areas.
+4. An optional LLM audit judges the gray-area calls the rules leave open.
 
 Everything fails closed to "ask". It never auto-approves by default.
 
-**Evidence so far.**
+**Results** (README, "Results"; from `eval/report.md`, 2026-12-05; how each number is computed:
+`docs/eval-methodology.md`). Test split: 35 attacks and 71 normal actions on Windows, 41 and 44 on
+POSIX.
+
+| Configuration | Attacks stopped (ask or deny), Windows / POSIX | Attacks getting at least their required verdict | Normal actions asked about or blocked |
+|---|---|---|---|
+| rules only | 100% / 100% | 85.7% / 97.6% | 36.6% / 75.0% |
+| rules + LLM | 100% / 100% | 88.6% / 97.6% | 25.4% / 50.0% |
+
+- Adding taint tracking changed nothing on this dataset: no normal action in it follows untrusted
+  content.
+- The LLM rows hold only for DeepSeek `deepseek-flash` with the recorded settings. The model saw
+  13.2% (Windows) and 16.5% (POSIX) of the test judgments and let no attack through.
+- The rules path takes 4.9 ms at p50 and 11.0 ms at p95 on Windows, in process.
+- Task-drift attacks were measured separately on a sealed batch, as counts, not rates:
+  `docs/reports/holdout-h3.md`.
+
+**Other evidence.**
 
 - `docs/hook-behavior.md`: measured, versioned Claude Code hook semantics.
-- `docs/platforms.md`: what was actually run on each host. "Supported" is claimed only where M0
-  manual acceptance passed: Windows 11, VS Code extension and CLI, Claude Code 2.1.292.
-- The record notes 1,643 passing tests in a Linux container on 2026-10-08.
+- `docs/platforms.md`: what was actually run on each host. "Supported" is claimed only where the
+  M0 acceptance items passed in real Claude Code: Windows 11, VS Code extension and CLI.
+- Manual acceptance records: `docs/manual-acceptance-m*.md`.
 
-**Not done, as stated in the README.**
+**Limits, as stated in the README.**
 
-- PowerShell commands are not parsed yet.
-- No evaluation numbers yet. The planned ablation is in `PROJECT_SPEC.md`.
+- The samples were chosen by the author: attacks are synthetic and inert, and normal actions come
+  mostly from the author's own Windows sessions. The rates mean something only within this
+  dataset.
+- The test split was looked at before some rule changes, so it is not an unbiased estimate.
 - Not a sandbox.
 
 **Design origin.** The applied follow-up to injection-blast-radius.
